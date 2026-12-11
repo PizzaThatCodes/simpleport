@@ -28,7 +28,7 @@ function registerApiRoutes(app, dependencies) {
     const { username, password } = req.body;
     const expectedUser = process.env.UI_USERNAME || "admin";
     const expectedPassword = process.env.UI_PASSWORD || "admin";
-    if (username === expectedUser && password === expectedPassword) {
+    if (String(username).toLowerCase() === expectedUser.toLowerCase() && password === expectedPassword) {
       req.session.authenticated = true;
       return res.json({ success: true });
     }
